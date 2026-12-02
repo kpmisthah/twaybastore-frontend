@@ -4,6 +4,7 @@ import BASE_URL from "../../api/config";
 import { Link } from "react-router-dom";
 import { getDisplayPrice, formatPrice } from "../../utils/priceUtils";
 import BlackFridayBadge from "../../components/BlackFridayBadge";
+import ChristmasBadge from "../../components/ChristmasBadge";
 
 function getRandomItems(arr, n) {
   const shuffled = [...arr].sort(() => 0.5 - Math.random());
@@ -94,6 +95,7 @@ const RelatedProducts = ({ productId }) => {
               {/* Product image */}
               <div className="relative w-36 h-28 flex items-center justify-center bg-white rounded-xl mb-4 overflow-hidden">
                 {item.blackFridayOffer && <BlackFridayBadge band size="sm" />}
+                {item.christmasOffer && !item.blackFridayOffer && <ChristmasBadge band size="sm" />}
                 <img
                   src={item.images?.[0] || "/default-product.png"}
                   alt={item.name}
