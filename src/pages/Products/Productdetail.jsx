@@ -7,6 +7,7 @@ import toast from "react-hot-toast";
 import ProductReview from "./ProductReview";
 import RelatedProducts from "./RelatedProducts";
 import BlackFridayBadge from "../../components/BlackFridayBadge";
+import ChristmasBadge from "../../components/ChristmasBadge";
 import { Star, StarHalf } from "lucide-react";
 import WishlistButton from "../Wishlist/WishlistButton";
 import { formatStockDisplay } from "../../utils/stockUtils";
@@ -403,6 +404,7 @@ const Productdetail = () => {
           {/* Product Details */}
           <div className="space-y-4">
             {product.blackFridayOffer && <BlackFridayBadge className="rounded text-xs px-3 py-1" />}
+            {product.christmasOffer && !product.blackFridayOffer && <ChristmasBadge className="rounded text-xs px-3 py-1" />}
             <h1 className="text-xl sm:text-2xl font-semibold text-gray-900 leading-snug">
               {product.name}
             </h1>
