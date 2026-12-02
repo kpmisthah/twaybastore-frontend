@@ -7,6 +7,7 @@ import toast from "react-hot-toast";
 import { getDisplayPrice } from "../../utils/priceUtils";
 import { ChevronDown, Filter, LayoutGrid, List } from "lucide-react";
 import BlackFridayBadge from "../../components/BlackFridayBadge";
+import ChristmasBadge from "../../components/ChristmasBadge";
 
 function useQuery() {
   return new URLSearchParams(useLocation().search);
@@ -324,6 +325,7 @@ const Products = () => {
                     loading="lazy"
                   />
                   {prod.blackFridayOffer && <BlackFridayBadge band />}
+                  {prod.christmasOffer && !prod.blackFridayOffer && <ChristmasBadge band />}
                   <div className="absolute left-2 bottom-2 flex gap-1">
                     {prod.discount && (
                       <span className="bg-blue-900 text-white text-xs px-2 py-[2px] font-semibold shadow">
