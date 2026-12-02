@@ -332,6 +332,7 @@ import { getDisplayPrice, formatPrice } from "../utils/priceUtils";
 import { Star, StarHalf, Clock, ShoppingCart } from "lucide-react";
 import toast from "react-hot-toast";
 import BlackFridayBadge from "./BlackFridayBadge";
+import ChristmasBadge from "./ChristmasBadge";
 
 const FALLBACK_IMG = "/default-product.png";
 
@@ -380,7 +381,7 @@ function Countdown({ endTime }) {
 }
 
 /**
- * The two deal rows on the home page:
+ * The deal rows on the home page:
  *  - "weekly": products ticked "Weekly Deal";
  *  - "blackFriday": products ticked "Show in Black Friday Page" — hidden entirely when there are none.
  */
@@ -403,11 +404,23 @@ const ROWS = {
     empty: null,
     error: null,
   },
+  christmas: {
+    url: "products?christmasOffer=true&limit=200",
+    // Filtered here too, so this also works on a backend without the christmasOffer filter.
+    keep: (p) => p.christmasOffer === true,
+    title: "🎄 Christmas Deals",
+    viewAll: "/Christmas",
+    empty: null,
+    error: null,
+  },
 };
 
 export default function WeeklyDeals({ variant = "weekly" }) {
   const row = ROWS[variant];
   const dark = variant === "blackFriday";
+  const christmas = variant === "christmas";
+  // Black Friday and Christmas rows sit in a coloured box and hide themselves when empty.
+  const boxed = dark || christmas;
   const [products, setProducts] = useState([]);
   const [state, setState] = useState({ loading: true, error: null });
   const navigate = useNavigate();
@@ -552,7 +565,9 @@ export default function WeeklyDeals({ variant = "weekly" }) {
                 // Black Friday cards: electric-blue border and glow, the blue of the Black Friday banners.
                 dark
                   ? "border-2 border-[#1E7BFF] shadow-[0_0_18px_rgba(30,123,255,0.55)]"
-                  : "border border-gray-200"
+                  : christmas
+                    ? "border-2 border-white shadow-[0_0_18px_rgba(255,255,255,0.35)]"
+                    : "border border-gray-200"
               }`}
             >
               <Link
@@ -561,6 +576,7 @@ export default function WeeklyDeals({ variant = "weekly" }) {
               >
                 {/* Black Friday band across the image, discount label in the corner */}
                 {product.blackFridayOffer && <BlackFridayBadge band />}
+                {product.christmasOffer && !product.blackFridayOffer && <ChristmasBadge band />}
                 {discountPct > 0 && (
                   <span className="absolute top-2 left-2 z-20 rounded-md bg-red-600 text-white text-[10px] sm:text-[11px] font-extrabold px-2 py-1 shadow-md">
                     {discountPct}% OFF
@@ -620,21 +636,32 @@ export default function WeeklyDeals({ variant = "weekly" }) {
   }, [products, state.loading, state.error, row]);
 
   // The Black Friday row only appears when there are Black Friday products (no empty box, no flash while loading).
-  if (dark && (state.loading || state.error || !products.length)) return null;
+  if (boxed && (state.loading || state.error || !products.length)) return null;
 
   const header = (
     <header className="mb-5 flex items-center justify-between">
-      <h3 className={`text-lg font-semibold tracking-tight ${dark ? "text-white uppercase" : "text-gray-900"}`}>
+      <h3 className={`text-lg font-semibold tracking-tight ${boxed ? "text-white uppercase" : "text-gray-900"}`}>
         {row.title}
       </h3>
       <Link
         to={row.viewAll}
-        className={`text-sm font-medium hover:underline ${dark ? "text-white" : "text-blue-600"}`}
+        className={`text-sm font-medium hover:underline ${boxed ? "text-white" : "text-blue-600"}`}
       >
         View all →
       </Link>
     </header>
   );
+
+  if (christmas) {
+    return (
+      <section className="max-w-[1810px] mx-auto px-3 sm:px-6 lg:px-8 pt-8">
+        <div className="rounded-xl bg-gradient-to-br from-red-800 via-red-600 to-red-700 p-4 sm:p-6 shadow-lg">
+          {header}
+          {content}
+        </div>
+      </section>
+    );
+  }
 
   if (dark) {
     return (
