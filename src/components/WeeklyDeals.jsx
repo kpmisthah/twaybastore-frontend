@@ -617,7 +617,7 @@ export default function WeeklyDeals({ variant = "weekly" }) {
                     })()}
                   </div>
 
-                  <Countdown endTime={product.offerExpiry || new Date(Date.now() + 24 * 60 * 60 * 1000)} />
+                  {!christmas && <Countdown endTime={product.offerExpiry || new Date(Date.now() + 24 * 60 * 60 * 1000)} />}
                 </div>
 
                 <button
