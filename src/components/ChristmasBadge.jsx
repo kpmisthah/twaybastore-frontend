@@ -13,8 +13,8 @@ export default function ChristmasBadge({ band = false, size = "md", className = 
     const id = sm ? "xmas-paint-sm" : "xmas-paint";
     return (
       <div
-        className={`pointer-events-none absolute z-10 -rotate-3 select-none ${
-          sm ? "bottom-0 right-0" : "bottom-1 right-1"
+        className={`pointer-events-none absolute z-10 -rotate-3 select-none origin-bottom-right ${
+          sm ? "bottom-0 right-0 scale-90" : "bottom-1 right-1 scale-[0.6] sm:scale-[0.8] lg:scale-100"
         } ${className}`}
         style={{ width: w, height: h }}
       >
@@ -35,7 +35,7 @@ export default function ChristmasBadge({ band = false, size = "md", className = 
             Amazing <span className="text-yellow-300">Deal</span>
           </span>
           <span
-            className={`tracking-tight ${sm ? "text-[12px]" : "text-[24px]"}`}
+            className={`tracking-tight ${sm ? "text-[11px]" : "text-[21px]"}`}
             style={{ textShadow: "0 1px 0 rgba(0,0,0,.35)" }}
           >
             Christmas
